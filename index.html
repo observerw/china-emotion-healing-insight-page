@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国情绪疗愈行业人群洞察报告</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: #fffdfa;
+      --ink: #243238;
+      --muted: #66747a;
+      --line: #dfd7cb;
+      --green: #7aa86f;
+      --deep-green: #4e7557;
+      --gold: #c18e4c;
+      --sand: #ece2d4;
+      --blue: #6a8fb3;
+      --rose: #c98581;
+      --shadow: 0 16px 40px rgba(36, 50, 56, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(193, 142, 76, 0.08), transparent 28%),
+        radial-gradient(circle at left 10% top 10%, rgba(122, 168, 111, 0.08), transparent 24%),
+        linear-gradient(180deg, #f8f6f2 0%, #f3efe8 100%);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--deep-green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(122, 168, 111, 0.92), rgba(78, 117, 87, 0.88)),
+        url("report_assets/scene_aroma.jpg") center/cover no-repeat;
+      color: #fff;
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(22, 43, 35, 0.78) 0%, rgba(22, 43, 35, 0.62) 45%, rgba(22, 43, 35, 0.18) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      font-size: 16px;
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0 36px;
+    }
+
+    .stat-card, .panel {
+      background: var(--panel);
+      border: 1px solid rgba(121, 108, 84, 0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card {
+      padding: 20px;
+    }
+
+    .stat-kicker {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--deep-green);
+    }
+
+    .stat-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .sub {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .source-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .callout {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(122, 168, 111, 0.08), rgba(193, 142, 76, 0.08));
+      border: 1px solid rgba(122, 168, 111, 0.15);
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .callout strong {
+      color: var(--deep-green);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .table th,
+    .table td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .persona-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .persona-photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .persona-body {
+      padding: 22px;
+    }
+
+    .persona-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--deep-green);
+      background: rgba(122, 168, 111, 0.12);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .persona-body h3 {
+      margin-bottom: 8px;
+    }
+
+    .persona-list {
+      padding-left: 18px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .matrix-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: #faf6f0;
+      border: 1px solid rgba(193, 142, 76, 0.16);
+    }
+
+    .matrix-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--deep-green);
+    }
+
+    .matrix-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .scene-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .scene-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scene-copy {
+      padding: 18px;
+    }
+
+    .scene-copy h4 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .scene-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .sources-list li {
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .foot {
+      margin-top: 30px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(36, 50, 56, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chart {
+      width: 100%;
+      min-height: 260px;
+    }
+
+    .chart svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    @media (max-width: 980px) {
+      .stat-grid,
+      .grid-2,
+      .grid-3,
+      .scene-grid,
+      .matrix {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">中国情绪疗愈行业人群洞察 · 截至 2026年3月23日 可检索公开资料整理</div>
+        <h1>中国情绪疗愈行业人群洞察报告</h1>
+        <p>本报告围绕“谁在为情绪疗愈买单、为什么买、通过什么方式买、又会被什么因素打动”展开，结合 2024-2025 年公开行业报告、平台趋势与消费数据，输出一份适合业务判断、营销提案与产品规划的可视化洞察底稿。</p>
+        <div class="hero-meta">
+          <div class="meta-chip">核心样本：情绪疗愈用户 N=1561</div>
+          <div class="meta-chip">重点来源：艾瑞咨询、艾媒咨询、新华社系媒体公开报道</div>
+          <div class="meta-chip">交付形式：图表 + 场景图 + 数据引用</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-kicker">行业需求底盘</div>
+        <div class="stat-value">24.1%</div>
+        <div class="stat-note">18-24 岁成年人抑郁风险检出率，引自艾瑞 2025 报告转引《中国国民心理健康发展报告(2021~2022)》</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-kicker">核心客群结构</div>
+        <div class="stat-value">56.1%</div>
+        <div class="stat-note">样本中女性占比；18-40 岁占比 84.4%，说明年轻城市女性是当前主力</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-kicker">渠道数字化</div>
+        <div class="stat-value">73.9%</div>
+        <div class="stat-note">情绪疗愈方式的了解主要来自线上渠道，短视频与内容社区是关键入口</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-kicker">消费主价格带</div>
+        <div class="stat-value">35.6%</div>
+        <div class="stat-note">1001-5000 元是全年投入的最核心区间，其中 3001-5000 元单段占比最高为 18.4%</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>一、调研说明</h2>
+          <div class="sub">本节回答三件事：为什么要看这个行业、这份洞察想解决什么问题、当前样本到底代表了谁。</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="callout">
+            <strong>调研背景</strong><br />
+            情绪疗愈在中国已从“小众心灵服务”外扩为“情绪健康 + 生活方式 + 数字陪伴 + 线下轻干预”的复合型赛道。需求端由焦虑、睡眠、压力、人际与职业不确定性驱动，供给端则被内容平台、智能设备、心理健康 App、线下瑜伽/冥想/按摩/咨询机构共同推高。
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>模块</th>
+                <th>内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>调研目标</td>
+                <td>识别中国情绪疗愈行业的主流消费者结构、核心细分客群、关键动机、消费方式与决策因子，为品牌定位、产品组合、渠道投放和服务设计提供依据。</td>
+              </tr>
+              <tr>
+                <td>样本说明</td>
+                <td>艾瑞 iClick 在线调研平台，2024 年 12 月，全国范围，过去一年消费/使用过情绪疗愈产品或服务的用户，样本量 N=1561。</td>
+              </tr>
+              <tr>
+                <td>观察范围</td>
+                <td>覆盖自我疗愈与生活方式提升、数字平台与 AI 心理疗愈、线下疗愈机构三类主要消费方式。</td>
+              </tr>
+              <tr>
+                <td>使用提醒</td>
+                <td>总体画像页的公开版仅披露聚合占比，因此总画像图表以公开摘要口径呈现；更细颗粒度分布需购买或获取原始库授权。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="source-note">数据来源：[1][2][3][4]</div>
+        </div>
+        <div class="panel">
+          <h3>行业热度背景：情绪疗愈类专利公告量持续上升</h3>
+          <div id="patentLine" class="chart"></div>
+          <div class="source-note">2014-2024 年情绪疗愈类专利公告数量：14、30、25、37、55、58、80、111、121、155、226。来源：[1]</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>二、总体人群画像</h2>
+          <div class="sub">从总体看，这不是“所有人都均匀消费”的行业，而是一个明显由年轻、高学历、城市中产和已婚育群体共同撑起来的市场。</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>总画像核心指标</h3>
+          <div id="overviewBars" class="chart"></div>
+          <div class="source-note">公开版总体画像摘要口径。来源：[1]</div>
+        </div>
+        <div class="panel">
+          <h3>总画像解读</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>洞察</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>性别年龄</td>
+                <td>女性占 56.1%，18-40 岁占 84.4%，说明行业主驱动力来自年轻到轻熟龄阶段的情绪管理与自我修复需求。</td>
+              </tr>
+              <tr>
+                <td>职业行业</td>
+                <td>42.3% 为企业普通员工/一般管理人员，技术岗位 8.9%，行业上以 IT/互联网/科技/通讯为最多（12.4%），高压白领属性明显。</td>
+              </tr>
+              <tr>
+                <td>学历收入</td>
+                <td>本科及以上占 75.9%；67.7% 月收入落在 5001-15000 元；53.6% 家庭月收入在 15000-50000 元之间，属于具备稳定支付力的城市中产层。</td>
+              </tr>
+              <tr>
+                <td>城市线</td>
+                <td>一线、新一线和二线城市合计约八成，说明市场成熟度与可见度依旧优先集中在高线城市。</td>
+              </tr>
+              <tr>
+                <td>人生状态</td>
+                <td>已婚者占 68.5%，且已婚有子女在已婚样本中超过八成，情绪疗愈已不只是单身青年需求，也高度渗透到家庭责任期人群。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout" style="margin-top:16px;">
+            <strong>一句话结论</strong><br />
+            当前中国情绪疗愈行业的主流消费人群，不是“极端脆弱者”，而是长期承担工作、关系与家庭压力、同时具备一定认知与购买力的城市普通人。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>三、精细人群画像</h2>
+          <div class="sub">基于艾瑞 2025 年报告的分层结果，行业至少已经形成三种可被业务直接拿来用的核心客群：高知女性、男青年、WLB 高收入人士。</div>
+        </div>
+      </div>
+      <div class="panel" style="margin-bottom:18px;">
+        <h3>三类典型客群的认知与专业服务转化差</h3>
+        <div id="segmentCompare" class="chart"></div>
+        <div class="source-note">高知女性认知率 79.4%，男青年 68.8%，WLB 人士 76.9%；对应心理咨询/心理科室满意度分别为 57.1%、38.1%、68.8%。来源：[1]</div>
+      </div>
+      <div class="grid-3">
+        <article class="panel persona-card">
+          <img class="persona-photo" src="report_assets/scene_aroma.jpg" alt="居家自我疗愈场景" />
+          <div class="persona-body">
+            <div class="persona-tag">Segment A</div>
+            <h3>向内求索的高知女性</h3>
+            <p>这群人多在一线/新一线城市，本科及以上占 84.3%，26-35 岁合计 58.3%，对情绪疗愈认知最高，但专业服务渗透仍不足。</p>
+            <ul class="persona-list">
+              <li>核心特征：重阅读、重反思、重审美，46.2% 对自己情绪管理能力“非常/比较满意”。</li>
+              <li>压力来源：人际关系、性格敏感/焦虑、长期压力积累。</li>
+              <li>高发场景：突发事件 52.9%，工作/学习 44.3%，与家人相处 35.4%。</li>
+              <li>投入特点：更容易被“设计审美 + 权威认证 + 专业推荐”打动，但对“价格过高”“认证不足”格外敏感。</li>
+              <li>机会点：适合用知识内容、心理健康 App、低门槛测评/课程做前置教育，再向专业咨询服务转化。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="panel persona-card">
+          <img class="persona-photo" src="report_assets/scene_workstress.jpg" alt="深夜职场压力场景" />
+          <div class="persona-body">
+            <div class="persona-tag">Segment B</div>
+            <h3>娱戏解压的男青年</h3>
+            <p>18-35 岁男性样本，26-30 岁占 38.6%，一线/新一线/二线合计 86.6%，IT 与轻制造占比较高，是“高压力、低表达”的典型客群。</p>
+            <ul class="persona-list">
+              <li>核心特征：工作强度大，36.2% 平均每天工作/学习 8-10 小时；兴趣集中在音乐、游戏、影视、健身。</li>
+              <li>压力来源：长期压力积累、性格/心理状态、人际关系。</li>
+              <li>高发场景：突发事件 51.1%，工作/学习 42.0%，独处时 38.2%。</li>
+              <li>投入特点：价格合理、疗效显著、使用便利最重要，同时对“价格过高、认证不足、效果不明显”最反感。</li>
+              <li>机会点：更适合场景化、轻量、低羞耻感产品，如助眠硬件、游戏化正念、男性友好型咨询入口。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="panel persona-card">
+          <img class="persona-photo" src="report_assets/scene_yoga.jpg" alt="线下瑜伽与冥想场景" />
+          <div class="persona-body">
+            <div class="persona-tag">Segment C</div>
+            <h3>事业有成的 WLB 人士</h3>
+            <p>月收入 10000 元以上，一线城市占 45.6%，已婚育占 80.2%，31-35 岁最多（33.9%），是当前最稳定也最愿意持续买单的基本盘。</p>
+            <ul class="persona-list">
+              <li>核心特征：健身、旅游、影视是高频爱好，接近七成基本实现工作与生活平衡。</li>
+              <li>压力来源：人际关系、长期压力、性格/心理状态。</li>
+              <li>高发场景：突发事件 54.6%，与家人相处 42.8%，工作/学习 33.4%。</li>
+              <li>投入特点：1001-5000 元占 34.1%，5001-10000 元占 21.3%，10001-20000 元占 17.6%，高客单接受度明显。</li>
+              <li>机会点：适合套餐化、高专业度、强隐私保护和高时间效率服务，如长期咨询、睡眠改善方案、企业高管减压产品。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>四、人群动机和诉求</h2>
+          <div class="sub">真正推动行业增长的，不只是“想放松”，而是“长期高压之下，用户需要一个不必解释太多、但能马上起效的恢复机制”。</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>问题发现：用户最常遭遇的情绪问题</h3>
+          <div id="emotionIssues" class="chart"></div>
+          <div class="source-note">焦虑 51.89%、压力过大 49.01%、易怒/冲动 42.99%、空虚感 38.12%、抑郁 31.39%。来源：[1]</div>
+        </div>
+        <div class="panel">
+          <h3>求助断层：问题很普遍，但真正求医很少</h3>
+          <div id="helpGap" class="chart"></div>
+          <div class="source-note">2024 艾瑞《情绪与健康睡眠白皮书》显示：68% 受访者存在情绪困扰，但在情绪困扰人群中仅 20% 曾到医院精神/心理科就诊。来源：[2]</div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;">
+        <h3>动机-场景-诉求四联表</h3>
+        <div class="matrix">
+          <div class="matrix-card">
+            <h4>问题发现</h4>
+            <p>近半用户同时处于焦虑与压力过大状态，最直接后果是心理受损、睡眠变差、身体健康下降。</p>
+          </div>
+          <div class="matrix-card">
+            <h4>原因与场景</h4>
+            <p>主因集中在人际关系、个体敏感/焦虑特质、长期压力积累；高发场景则是突发事件、工作/学习、家庭相处和独处时刻。</p>
+          </div>
+          <div class="matrix-card">
+            <h4>诉求</h4>
+            <p>用户希望先快速止损，再逐步修复，因此既要“立刻缓解”，也要“长期见效”；睡眠、解压、松弛感是最高频关键词。</p>
+          </div>
+          <div class="matrix-card">
+            <h4>欲望</h4>
+            <p>最本质的不是消费本身，而是重新获得可控感、被理解感、低负担陪伴，以及对工作与生活状态的重新掌控。</p>
+          </div>
+        </div>
+        <table class="table" style="margin-top:18px;">
+          <thead>
+            <tr>
+              <th>用户想获得的结果</th>
+              <th>对应公开数据</th>
+              <th>业务含义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>先把压力降下来</td>
+              <td>用户认为情绪疗愈的首要作用是缓解情绪压力（40.6%）</td>
+              <td>即时见效比抽象理念更重要，入口产品要先能“立刻感觉好一点”。</td>
+            </tr>
+            <tr>
+              <td>睡好一点、身体别再被拖垮</td>
+              <td>改善心理健康 38.1%，改善睡眠与身体健康 31.1%</td>
+              <td>“情绪疗愈”在中国并不是纯精神消费，而是身心联动型需求。</td>
+            </tr>
+            <tr>
+              <td>提升情绪表达与调节能力</td>
+              <td>促进情绪表达和调节能力 30.9%，提升幸福感与生活质量 27.3%</td>
+              <td>内容教育与练习式产品会有持续空间，不只是单次服务。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>五、人群行为和消费调研</h2>
+          <div class="sub">这个行业的真实消费逻辑是：先通过内容平台建立认知，再以低风险、轻尝试方式进入，最后在效果、专业度与性价比之间做平衡。</div>
+        </div>
+      </div>
+      <div class="scene-grid" style="margin-bottom:18px;">
+        <article class="panel scene-card">
+          <img src="report_assets/scene_workstress.jpg" alt="加班后的情绪疲惫" />
+          <div class="scene-copy">
+            <h4>场景 1：晚间加班后的情绪耗竭</h4>
+            <p>对应男青年与 WLB 人士。典型需求不是深度表达，而是先从头痛、失眠、烦躁和效率下降中缓过来。</p>
+          </div>
+        </article>
+        <article class="panel scene-card">
+          <img src="report_assets/scene_aroma.jpg" alt="居家芳疗与自我疗愈" />
+          <div class="scene-copy">
+            <h4>场景 2：居家自我疗愈</h4>
+            <p>对应高知女性和轻压力用户。香薰、音乐、正念、睡眠产品与心理健康 App 承担“日常维护型”角色。</p>
+          </div>
+        </article>
+        <article class="panel scene-card">
+          <img src="report_assets/scene_yoga.jpg" alt="线下瑜伽和冥想体验" />
+          <div class="scene-copy">
+            <h4>场景 3：周末线下恢复式体验</h4>
+            <p>对应更强主动性的用户。瑜伽、冥想、按摩、心理咨询与睡眠干预承接“长期修复”和高客单消费。</p>
+          </div>
+        </article>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>了解渠道：线上绝对主导</h3>
+          <div id="channelDonut" class="chart"></div>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch" style="background:#7aa86f"></span>线上渠道 73.9%</div>
+            <div class="legend-item"><span class="swatch" style="background:#c18e4c"></span>线下渠道 26.1%</div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>高频获取渠道</th>
+                <th>占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>短视频平台（抖音、快手）</td><td>27.9%</td></tr>
+              <tr><td>内容分享平台（微博、知乎）</td><td>26.6%</td></tr>
+              <tr><td>在线社交平台（微信、QQ）</td><td>19.7%</td></tr>
+              <tr><td>搜索引擎（百度、夸克）</td><td>18.6%</td></tr>
+              <tr><td>视频内容平台（B站、优酷）</td><td>18.5%</td></tr>
+            </tbody>
+          </table>
+          <div class="source-note">线上渠道核心人群：18-35 岁、一二线城市、本科及以上、社交适度活跃。来源：[1]</div>
+        </div>
+        <div class="panel">
+          <h3>投入金额：1001-5000 元是核心价格带</h3>
+          <div id="spendingLine" class="chart"></div>
+          <div class="source-note">总体投入分布：500元以内 14.1%，501-1000 元 13.8%，1001-3000 元 17.2%，3001-5000 元 18.4%，5001-10000 元 16.1%，10001-20000 元 11.3%，20000+ 9.0%。来源：[1]</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="panel">
+          <h3>疗愈手段：即时疏解 + 长效干预并行</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>行为</th>
+                <th>公开数据</th>
+                <th>解读</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>即时调节</td>
+                <td>近半用户会通过“转移注意力”先处理情绪</td>
+                <td>先求情绪降噪，再决定要不要继续投入更专业的疗愈方式。</td>
+              </tr>
+              <tr>
+                <td>轻量自我疗愈</td>
+                <td>自然疗法产品使用率 30.0%</td>
+                <td>香薰、音乐、助眠与正念类消费承担低门槛试水功能。</td>
+              </tr>
+              <tr>
+                <td>长期修复</td>
+                <td>35.8% 去过睡眠、按摩、瑜伽、冥想等线下疗愈机构</td>
+                <td>线下服务并非边缘消费，而是情绪问题加重后的重要承接方式。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>决策因素：不是“便宜就买”，而是“要有效，也要可信”</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>赛道</th>
+                <th>最强决策因素</th>
+                <th>次级因素</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>自我疗愈/生活方式</td>
+                <td>权威认证 40.5%</td>
+                <td>效果显著 38.5%；其中生活方式产品更看重认证，自然疗法更看重审美与效果。</td>
+              </tr>
+              <tr>
+                <td>数字平台与 AI</td>
+                <td>疗愈效果显著 40.1%</td>
+                <td>服务专业可靠 36.2%；目标群体集中在一线/新一线、高学历、高收入 90 后。</td>
+              </tr>
+              <tr>
+                <td>线下疗愈机构</td>
+                <td>服务人员专业水平 51.2%</td>
+                <td>心理咨询/心理科室对资质认证尤其敏感，No.2 为 41.3%。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="stat-card">
+          <div class="stat-kicker">自我疗愈消费痛点</div>
+          <div class="stat-value" style="font-size:28px;">47.2%</div>
+          <div class="stat-note">认为“产品价格过高”是首要问题；第二痛点是缺乏专业背书 41.3%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-kicker">数字疗愈消费痛点</div>
+          <div class="stat-value" style="font-size:28px;">36.2%</div>
+          <div class="stat-note">最突出问题是缺乏个性化服务，其次是功能单一 35.2%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-kicker">线下疗愈消费痛点</div>
+          <div class="stat-value" style="font-size:28px;">40.1%</div>
+          <div class="stat-note">最突出问题是服务人员不够专业，其次是价格过高 36.4%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>六、核心判断</h2>
+          <div class="sub">如果把这份洞察用于产品或营销决策，最值得优先抓住的是下面四点。</div>
+        </div>
+      </div>
+      <div class="panel">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>判断</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. 主流用户不是重症患者，而是长期承压的“功能性焦虑人群”</td>
+              <td>他们还能上班、社交、带娃，但情绪质量、睡眠和身体状态已经被明显拖累，因此更容易接受“轻疗愈 + 日常化 + 可持续”的产品结构。</td>
+            </tr>
+            <tr>
+              <td>2. 行业入口在内容平台，成交转化在“专业感 + 即时效果”</td>
+              <td>短视频和内容社区决定谁被种草，但真正支付发生在用户感知到疗效、资质和可信度之后。</td>
+            </tr>
+            <tr>
+              <td>3. 三类人群的需求差别很大，不能用同一套话术硬打</td>
+              <td>高知女性适合“认知教育 + 审美 + 低门槛转化”，男青年适合“去羞耻感 + 效果导向 + 场景化”，WLB 人士适合“高效率 + 高专业度 + 高隐私”。</td>
+            </tr>
+            <tr>
+              <td>4. 当前行业最大矛盾不是没需求，而是“承诺很多、交付不足”</td>
+              <td>从价格高、认证弱、个性化不足、专业度不稳等痛点看，真正能赢的品牌会是那些同时把“内容信任、服务标准和效果反馈”做扎实的玩家。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>数据来源</h2>
+          <div class="sub">以下为本报告实际使用的公开资料链接，便于你继续追溯原文或替换更新版本。</div>
+        </div>
+      </div>
+      <div class="panel">
+        <ol class="sources-list">
+          <li>[1] 艾瑞咨询，《2025中国情绪疗愈行业研究报告》PDF：<a href="https://pdf.dfcfw.com/pdf/H3_AP202507171710498175_1.pdf?1752757668000.pdf=" target="_blank" rel="noreferrer">pdf.dfcfw.com/pdf/H3_AP202507171710498175_1.pdf</a></li>
+          <li>[2] 艾瑞咨询，《2024情绪与健康睡眠白皮书》PDF：<a href="https://pdf.dfcfw.com/pdf/H3_AP202403131626609383_1.pdf?1710337237000.pdf=" target="_blank" rel="noreferrer">pdf.dfcfw.com/pdf/H3_AP202403131626609383_1.pdf</a></li>
+          <li>[3] 艾媒咨询，《2025-2029年中国情绪经济消费趋势洞察报告》节选页：<a href="https://www.iimedia.cn/c400/106827.html" target="_blank" rel="noreferrer">iimedia.cn/c400/106827.html</a></li>
+          <li>[4] 中国新闻网，《2025 Z世代情绪消费报告》报道：<a href="https://www.chinanews.com.cn/sh/2025/09-04/10476859.shtml" target="_blank" rel="noreferrer">chinanews.com.cn/sh/2025/09-04/10476859.shtml</a></li>
+          <li>[5] Unsplash 场景图示意：职场压力图、居家芳疗图、线下瑜伽图，均已在本地化保存，仅作报告演示用途。</li>
+        </ol>
+        <div class="foot">
+          说明：本报告以公开可获取信息整理，不替代付费原始数据库与一手访谈。个别总体画像维度由于公开版 PDF 仅披露聚合摘要，因此图表展示采用“公开可验证口径”，没有擅自补造不存在的细分比例。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function createSvg(width, height) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.setAttribute("role", "img");
+      return svg;
+    }
+
+    function addText(svg, text, x, y, opts = {}) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      node.textContent = text;
+      node.setAttribute("x", x);
+      node.setAttribute("y", y);
+      node.setAttribute("fill", opts.fill || "#243238");
+      node.setAttribute("font-size", opts.size || 12);
+      node.setAttribute("font-weight", opts.weight || 500);
+      node.setAttribute("text-anchor", opts.anchor || "start");
+      node.setAttribute("font-family", '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif');
+      svg.appendChild(node);
+      return node;
+    }
+
+    function renderHorizontalBars(containerId, data, colors) {
+      const container = document.getElementById(containerId);
+      const width = 700;
+      const height = Math.max(280, data.length * 56 + 40);
+      const svg = createSvg(width, height);
+      const barX = 240;
+      const barMax = 360;
+      data.forEach((item, index) => {
+        const y = 32 + index * 52;
+        const barW = barMax * item.value / 100;
+        const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        bg.setAttribute("x", barX);
+        bg.setAttribute("y", y - 18);
+        bg.setAttribute("rx", 9);
+        bg.setAttribute("width", barMax);
+        bg.setAttribute("height", 18);
+        bg.setAttribute("fill", "#ece2d4");
+        svg.appendChild(bg);
+
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", barX);
+        rect.setAttribute("y", y - 18);
+        rect.setAttribute("rx", 9);
+        rect.setAttribute("width", barW);
+        rect.setAttribute("height", 18);
+        rect.setAttribute("fill", colors[index % colors.length]);
+        svg.appendChild(rect);
+
+        addText(svg, item.label, 0, y - 3, { size: 14, weight: 600 });
+        addText(svg, `${item.value}%`, barX + barW + 10, y - 3, { size: 13, fill: "#4e7557", weight: 700 });
+      });
+      container.appendChild(svg);
+    }
+
+    function renderLine(containerId, labels, values, config = {}) {
+      const container = document.getElementById(containerId);
+      const width = 700;
+      const height = 330;
+      const pad = { top: 20, right: 20, bottom: 46, left: 56 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const max = config.max || Math.max(...values) * 1.1;
+      const min = config.min || 0;
+      const svg = createSvg(width, height);
+
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (chartH / 4) * i;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", pad.left);
+        line.setAttribute("y1", y);
+        line.setAttribute("x2", width - pad.right);
+        line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#dfd7cb");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+        const val = Math.round(max - ((max - min) / 4) * i);
+        addText(svg, String(val), pad.left - 10, y + 4, { size: 12, fill: "#66747a", anchor: "end" });
+      }
+
+      const points = values.map((v, i) => {
+        const x = pad.left + (chartW / (values.length - 1)) * i;
+        const y = pad.top + chartH - ((v - min) / (max - min)) * chartH;
+        return [x, y];
+      });
+
+      const area = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const areaPath = `M ${points[0][0]} ${pad.top + chartH} ` +
+        points.map(([x, y], i) => `${i === 0 ? "L" : "L"} ${x} ${y}`).join(" ") +
+        ` L ${points[points.length - 1][0]} ${pad.top + chartH} Z`;
+      area.setAttribute("d", areaPath);
+      area.setAttribute("fill", config.area || "rgba(122,168,111,0.12)");
+      svg.appendChild(area);
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${points.map(([x, y]) => `${x} ${y}`).join(" L ")}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", config.stroke || "#4e7557");
+      path.setAttribute("stroke-width", "3");
+      svg.appendChild(path);
+
+      points.forEach(([x, y], i) => {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", x);
+        c.setAttribute("cy", y);
+        c.setAttribute("r", 4.5);
+        c.setAttribute("fill", config.stroke || "#4e7557");
+        svg.appendChild(c);
+        addText(svg, labels[i], x, height - 18, { size: 12, fill: "#66747a", anchor: "middle" });
+      });
+
+      container.appendChild(svg);
+    }
+
+    function renderDonut(containerId, data) {
+      const container = document.getElementById(containerId);
+      const width = 420;
+      const height = 300;
+      const svg = createSvg(width, height);
+      const cx = 150;
+      const cy = 140;
+      const radius = 92;
+      const stroke = 36;
+      const total = data.reduce((sum, item) => sum + item.value, 0);
+      let start = -Math.PI / 2;
+
+      data.forEach((item) => {
+        const angle = (item.value / total) * Math.PI * 2;
+        const end = start + angle;
+        const x1 = cx + radius * Math.cos(start);
+        const y1 = cy + radius * Math.sin(start);
+        const x2 = cx + radius * Math.cos(end);
+        const y2 = cy + radius * Math.sin(end);
+        const largeArc = angle > Math.PI ? 1 : 0;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", item.color);
+        path.setAttribute("stroke-width", stroke);
+        path.setAttribute("stroke-linecap", "round");
+        svg.appendChild(path);
+        start = end;
+      });
+
+      addText(svg, "认知入口", cx, cy - 8, { size: 16, fill: "#66747a", anchor: "middle" });
+      addText(svg, "线上为主", cx, cy + 18, { size: 24, fill: "#4e7557", weight: 700, anchor: "middle" });
+
+      data.forEach((item, idx) => {
+        const baseY = 80 + idx * 54;
+        const box = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        box.setAttribute("x", 280);
+        box.setAttribute("y", baseY - 16);
+        box.setAttribute("width", 14);
+        box.setAttribute("height", 14);
+        box.setAttribute("rx", 7);
+        box.setAttribute("fill", item.color);
+        svg.appendChild(box);
+        addText(svg, item.label, 304, baseY - 4, { size: 14, weight: 600 });
+        addText(svg, `${item.value}%`, 304, baseY + 16, { size: 13, fill: "#66747a" });
+      });
+
+      container.appendChild(svg);
+    }
+
+    function renderGroupedBars(containerId, groups, metricLabels, colors) {
+      const container = document.getElementById(containerId);
+      const width = 760;
+      const height = 360;
+      const pad = { top: 28, right: 20, bottom: 70, left: 44 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const svg = createSvg(width, height);
+
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.top + (chartH / 5) * i;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", pad.left);
+        line.setAttribute("y1", y);
+        line.setAttribute("x2", width - pad.right);
+        line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#dfd7cb");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+        addText(svg, String(100 - i * 20), pad.left - 8, y + 4, { size: 12, fill: "#66747a", anchor: "end" });
+      }
+
+      const blockW = chartW / groups.length;
+      const barW = 34;
+      groups.forEach((group, gi) => {
+        group.values.forEach((value, mi) => {
+          const x = pad.left + gi * blockW + 24 + mi * (barW + 14);
+          const h = (value / 100) * chartH;
+          const y = pad.top + chartH - h;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", x);
+          rect.setAttribute("y", y);
+          rect.setAttribute("width", barW);
+          rect.setAttribute("height", h);
+          rect.setAttribute("rx", 10);
+          rect.setAttribute("fill", colors[mi]);
+          svg.appendChild(rect);
+          addText(svg, `${value}%`, x + barW / 2, y - 8, { size: 12, fill: colors[mi], weight: 700, anchor: "middle" });
+        });
+        addText(svg, group.label, pad.left + gi * blockW + blockW / 2, height - 24, { size: 14, weight: 600, anchor: "middle" });
+      });
+
+      const legendY = height - 50;
+      metricLabels.forEach((metric, i) => {
+        const sw = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        sw.setAttribute("x", pad.left + i * 180);
+        sw.setAttribute("y", legendY);
+        sw.setAttribute("width", 14);
+        sw.setAttribute("height", 14);
+        sw.setAttribute("rx", 7);
+        sw.setAttribute("fill", colors[i]);
+        svg.appendChild(sw);
+        addText(svg, metric, pad.left + 22 + i * 180, legendY + 12, { size: 13, fill: "#66747a" });
+      });
+
+      container.appendChild(svg);
+    }
+
+    function renderSimpleFunnel(containerId) {
+      const container = document.getElementById(containerId);
+      const width = 700;
+      const height = 260;
+      const svg = createSvg(width, height);
+      const steps = [
+        { label: "存在情绪困扰", value: 68, color: "#6a8fb3" },
+        { label: "把情绪困扰视作需要治疗", value: 58, color: "#7aa86f" },
+        { label: "实际到医院就诊/复诊", value: 20, color: "#c18e4c" }
+      ];
+      steps.forEach((step, i) => {
+        const y = 28 + i * 70;
+        const w = 520 * step.value / 100;
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", 24);
+        rect.setAttribute("y", y);
+        rect.setAttribute("width", w);
+        rect.setAttribute("height", 34);
+        rect.setAttribute("rx", 17);
+        rect.setAttribute("fill", step.color);
+        svg.appendChild(rect);
+        addText(svg, `${step.label} ${step.value}%`, 36, y + 22, { size: 14, fill: "#fff", weight: 700 });
+        addText(svg, i === 0 ? "问题普遍" : i === 1 ? "认知略高于行动" : "真正进入专业医疗的仍很少", 570, y + 22, { size: 13, fill: "#66747a" });
+      });
+      container.appendChild(svg);
+    }
+
+    renderLine("patentLine",
+      ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"],
+      [14, 30, 25, 37, 55, 58, 80, 111, 121, 155, 226],
+      { max: 240, stroke: "#4e7557", area: "rgba(122,168,111,0.16)" }
+    );
+
+    renderHorizontalBars("overviewBars", [
+      { label: "女性占比", value: 56.1 },
+      { label: "18-40 岁占比", value: 84.4 },
+      { label: "本科及以上占比", value: 75.9 },
+      { label: "月收入 5001-15000 元", value: 67.7 },
+      { label: "一线/新一线/二线城市", value: 80.0 },
+      { label: "已婚占比", value: 68.5 },
+      { label: "企业普通员工/一般管理", value: 42.3 }
+    ], ["#7aa86f", "#c18e4c", "#6a8fb3", "#c98581"]);
+
+    renderGroupedBars("segmentCompare", [
+      { label: "高知女性", values: [79.4, 57.1] },
+      { label: "男青年", values: [68.8, 38.1] },
+      { label: "WLB 人士", values: [76.9, 68.8] }
+    ], [
+      "行业认知率",
+      "专业咨询满意度"
+    ], ["#7aa86f", "#c18e4c"]);
+
+    renderHorizontalBars("emotionIssues", [
+      { label: "焦虑", value: 51.89 },
+      { label: "压力过大", value: 49.01 },
+      { label: "易怒/冲动情绪", value: 42.99 },
+      { label: "无意义感/空虚感", value: 38.12 },
+      { label: "抑郁", value: 31.39 }
+    ], ["#c98581", "#c18e4c", "#6a8fb3", "#7aa86f"]);
+
+    renderSimpleFunnel("helpGap");
+
+    renderDonut("channelDonut", [
+      { label: "线上渠道", value: 73.9, color: "#7aa86f" },
+      { label: "线下渠道", value: 26.1, color: "#c18e4c" }
+    ]);
+
+    renderLine("spendingLine",
+      ["≤500", "501-1000", "1001-3000", "3001-5000", "5001-10000", "10001-20000", "20000+"],
+      [14.1, 13.8, 17.2, 18.4, 16.1, 11.3, 9.0],
+      { max: 20, stroke: "#c18e4c", area: "rgba(193,142,76,0.14)" }
+    );
+  </script>
+</body>
+</html>
